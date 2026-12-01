@@ -27,7 +27,9 @@ app.set('trust proxy', true)
 app.use(express.text())
 
 
-const TARGET = opts.target||process.env.TARGET||'https://www.example.com'
+const TARGET = opts.target
+  || process.env.REDIRECTOR_TARGET
+  || 'https://www.example.com'
 
 
 app.get('/:path*', (req, res) => {
@@ -38,8 +40,9 @@ app.get('/:path*', (req, res) => {
 
 
 var http = require('http')
-const port = +opts.port
-http.createServer(app_options, app).listen(port)
+const PORT = +opts.port
+http.createServer(app_options, app).listen(PORT)
 console.log(`node ${process.version}`)
-console.log(`listening on port ${port}`)
+console.log(`listening on port ${PORT}`)
+console.log(`redirecting to ${TARGET}`)
 
