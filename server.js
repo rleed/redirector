@@ -32,10 +32,10 @@ const TARGET = opts.target
   || 'https://www.example.com'
 
 
-app.get('/:path*', (req, res) => {
+app.use((req, res) => {
   console.log(`redirecting from ${req.protocol}://${req.hostname}`)
-  res.redirect(`${opts.target}${req.originalUrl}`)
-});
+  res.redirect(301, `${TARGET}${req.originalUrl}`)
+})
 
 
 
